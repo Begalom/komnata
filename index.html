@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Гостиная 12 м² в 3D</title>
+<meta name="claude:search" content="Интерактивный 3D-проект гостиной 3,37 на 3,58 м. Можно пройтись по комнате, покрутить макет, посмотреть план с размерами, сменить один из трёх стилей (светлый лён, серо-зелёный шалфей, мокко), включить день или вечер и разложить диван в кровать. У мебели есть карточки с размерами, примерами и ценами. Дизайн интерьера, планировка, room planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="Гостиная 12 м² в 3D"><meta property="og:description" content="Три стиля, день и вечер, диван и кровать. Можно пройтись по комнате и посмотреть мебель с ценами."><meta property="og:image" content="https://begalom.github.io/komnata/cover.jpg">
+<link rel="icon" href="th_linen.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--a:#8F5338;--ink:#231E1A;--mut:#6A6159;--pan:#FFFFFFF2;--line:#231E1A1C;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#E7DCCB;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#sideT:focus{outline:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;transition:opacity .25s;cursor:grab}#c:active{cursor:grabbing}
+#dim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s}#dim.on{opacity:1}
+#dim path{stroke:#231E1A;stroke-width:1.4;fill:none}#dim rect{fill:#fff}#dim text{font:600 13px Onest,sans-serif;text-anchor:middle;fill:#231E1A}
+#dim .in path,#dim path.in{stroke:var(--a);stroke-width:2}#dim g.in rect{fill:var(--a)}#dim g.in text{fill:#fff}#dim .door{stroke-dasharray:5 4}
+.dot{position:fixed;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;will-change:transform}
+.dot::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--a);box-shadow:0 0 0 3px #ffffff80,0 2px 10px #0005;transition:scale .2s}
+.dot.on{opacity:1;visibility:visible}.dot:hover::before,.dot.sel::before{scale:1.35}
+.seg{display:flex;background:#231E1A12;border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:44px;padding:0 14px;border-radius:11px;font-weight:500;white-space:nowrap;transition:background .2s}
+.seg [aria-checked=true]{background:#fff;box-shadow:0 1px 5px #0002}
+#dock{position:fixed;background:var(--pan);backdrop-filter:blur(14px);z-index:5}
+#dock h1{font-size:30px;line-height:1.08;font-weight:600;letter-spacing:-.025em;margin:0}
+#dock .sub{color:var(--mut);margin:6px 0 0}
+.sty{display:grid;gap:8px}
+.sty button{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;text-align:left;border-radius:16px;padding:6px;border:2px solid transparent;transition:border-color .2s,background .2s}
+.sty img{width:92px;height:64px;object-fit:cover;border-radius:11px;display:block;background:#ddd}
+.sty b{display:block;font-weight:600;line-height:1.2}.sty span{display:block;font-size:14px;line-height:1.3;color:var(--mut);margin-top:3px}
+.sty [aria-checked=true]{border-color:var(--a);background:#fff}
+#open{background:var(--a);color:#fff;font-weight:600;min-height:50px;border-radius:14px;padding:0 18px;transition:filter .2s}#open:hover{filter:brightness(1.1)}
+#views{position:fixed;display:flex;gap:8px;z-index:4;transition:opacity .25s,visibility .25s}#views.off{opacity:0;visibility:hidden}
+#views button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--pan);backdrop-filter:blur(10px);font-weight:500;box-shadow:0 2px 12px #0002}
+#views [aria-pressed=true]{background:var(--ink);color:#fff}
+#hint{position:fixed;z-index:3;left:50%;translate:-50% 0;background:#231E1AD9;color:#fff;padding:9px 16px;border-radius:20px;font-size:15px;line-height:1.35;text-align:center;transition:opacity .4s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}#hint.off{opacity:0}
+#side{position:fixed;z-index:8;background:#fff;display:flex;flex-direction:column;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s;box-shadow:0 10px 50px #0004}
+#side.on{visibility:visible;transform:none!important}
+#side header{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:20px 14px 10px 22px}
+#side h2{margin:0;font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.02em}#side .d{margin:5px 0 0;color:var(--a);font-weight:600}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:#231E1A0F;font-size:16px}
+#side .body{overflow-y:auto;padding:0 22px 24px;overscroll-behavior:contain}
+#side p{margin:8px 0 14px}#side h4{margin:18px 0 6px;font-size:15px;font-weight:600}
+.ex{list-style:none;margin:0;padding:0}.ex li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.ex a{flex:1;padding:11px 0;color:inherit;text-decoration:none}.ex b{display:block;font-weight:600;text-decoration:underline;text-decoration-color:var(--a);text-underline-offset:3px}.ex span{font-size:14px;line-height:1.35;color:var(--mut);display:block}
+.ex em{font-style:normal;font-weight:600;white-space:nowrap}.ex em.q{font-weight:400;font-size:14px;color:var(--mut)}
+.note{font-size:14.5px;line-height:1.45;color:var(--mut)}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}.pal i{display:block;height:62px;border-radius:12px;box-shadow:inset 0 0 0 1px #0001}.pal b,.pal span{display:block;font-size:13px;line-height:1.25;font-weight:500}.pal b{margin-top:6px}.pal span{color:var(--mut)}
+.sum{background:color-mix(in srgb,var(--a) 11%,#fff);border-radius:16px;padding:16px 18px;margin:0 0 14px}.sum b{display:block;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.03em}.sum span{font-size:14.5px;line-height:1.4;display:block;margin-top:4px}
+details{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:13px 30px 13px 0;position:relative;min-height:44px}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:22px;line-height:1.2;color:var(--a)}details[open] summary::after{content:"–"}summary b{display:block;font-weight:600;line-height:1.25}summary span{color:var(--mut);font-size:14.5px}
+#load{position:fixed;inset:0;z-index:20;background:#E7DCCB center/cover;display:grid;place-content:end center;transition:opacity .7s,visibility .7s;padding:0 20px 12vh}
+#load div.box{background:#fff;border-radius:20px;padding:18px 22px;width:min(360px,calc(100vw - 40px))}#load p{margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+#bar{height:6px;border-radius:3px;background:#231E1A1A;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--a);transition:width .2s}
+.ready #load{opacity:0;visibility:hidden}
+#busy,#toast{position:fixed;z-index:9;left:50%;top:76px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:20px;padding:10px 18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;max-width:calc(100vw - 32px);text-align:center}#busy.on,#toast.on{opacity:1;visibility:visible}
+@media(min-width:900px){
+ #dock{left:20px;top:20px;width:332px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:24px;padding:24px 20px 20px;display:grid;gap:18px;box-shadow:0 10px 40px #0002}
+ #dock .tog{display:grid;gap:8px}
+ #open{width:100%}
+ #views{left:372px;right:20px;bottom:20px;justify-content:center;flex-wrap:wrap}
+ #hint{bottom:80px;left:calc(50% + 176px)}#busy,#toast{left:calc(50% + 176px);top:24px}
+ #side{right:20px;top:20px;bottom:20px;width:400px;border-radius:24px;transform:translateX(440px)}
+}
+@media(max-width:899px){
+ #dock{left:0;right:0;bottom:0;backdrop-filter:none;background:#fff;border-radius:22px 22px 0 0;padding:12px 12px 14px;display:grid;gap:10px;box-shadow:0 -6px 30px #0002}
+ #dock .head{display:none}
+ #dock .modes{position:fixed;top:10px;left:10px;right:10px;background:var(--pan);backdrop-filter:blur(14px);box-shadow:0 2px 14px #0002}
+ .sty{grid-template-columns:repeat(3,1fr);gap:6px}.sty button{display:block;padding:3px;text-align:center;border-radius:14px}.sty img{width:100%;height:52px;border-radius:10px}.sty span{display:none}.sty b{font-size:14px;font-weight:500;padding:5px 0 3px}
+ .tog{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tog .seg button{padding:0 4px;font-size:15px}
+ #open{width:100%;min-height:46px}
+ #views{left:0;right:0;bottom:calc(var(--dk,214px) + 10px);overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+ #hint{top:72px}#busy,#toast{top:72px}
+ #side{left:0;right:0;bottom:0;max-height:76vh;border-radius:24px 24px 0 0;transform:translateY(105%)}
+}
+@media(min-width:600px) and (max-height:520px){
+ #dock{left:8px;right:auto;top:8px;bottom:8px;width:248px;max-height:none;overflow-y:auto;border-radius:18px;padding:10px;display:grid;gap:8px;align-content:space-between}
+ #dock .head,.sty img,.sty span{display:none}
+ #dock .modes{position:static;box-shadow:none;background:#231E1A12;backdrop-filter:none}.seg button,.tog .seg button{padding:0 4px;font-size:14px}
+ .sty{grid-template-columns:repeat(3,1fr);gap:4px}.sty button{display:block;min-height:44px;padding:0;text-align:center}.sty b{font-size:14px;font-weight:500;padding:0}
+ #dock .tog{display:grid;grid-template-columns:1fr;gap:8px}#open{min-height:46px}
+ #views{left:264px;right:0;bottom:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 8px 4px 0;scrollbar-width:none}
+ #hint{top:12px;bottom:auto;left:calc(50% + 128px);max-width:calc(100vw - 300px)}#busy,#toast{top:12px;left:calc(50% + 128px)}
+ #side{left:auto;right:8px;top:8px;bottom:8px;width:min(400px,calc(100vw - 276px));max-height:none;border-radius:18px;transform:translateX(440px)}
+ [data-m=plan] #hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+@media(min-width:900px) and (min-height:521px){[data-m=plan] #hint{bottom:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" aria-label="Трёхмерная комната"></canvas><svg id="dim" aria-hidden="true"></svg><div id="dots"></div>
+<div id="load" style="background-image:url(poster.webp)"><div class="box"><p><span>Готовлю комнату</span><span id="pct">0 %</span></p><div id="bar"><i></i></div></div></div>
+<div id="dock">
+ <div class="head"><h1>Гостиная, где удобно спать</h1><p class="sub">3,37 × 3,58 м, потолок 2,65 м</p></div>
+ <div class="seg modes" role="radiogroup" aria-label="Режим просмотра"><button role="radio" data-mode="in">Внутри</button><button role="radio" data-mode="out">Макет</button><button role="radio" data-mode="plan">План</button></div>
+ <div class="sty" role="radiogroup" aria-label="Стиль"><button role="radio" data-style="linen"><img src="th_linen.webp" alt=""><div><b>Тёплый лён</b><span>Светлый дуб, лён, терракота</span></div></button><button role="radio" data-style="sage"><img src="th_sage.webp" alt=""><div><b>Шалфей</b><span>Серо-зелёный, латунь, ёлочка</span></div></button><button role="radio" data-style="mocha"><img src="th_mocha.webp" alt=""><div><b>Мокко</b><span>Какао, орех, корица</span></div></button></div>
+ <div class="tog"><div class="seg" role="radiogroup" aria-label="Время суток"><button role="radio" data-time="day">День</button><button role="radio" data-time="eve">Вечер</button></div><div class="seg" role="radiogroup" aria-label="Диван"><button role="radio" data-bed="sofa">Диван</button><button role="radio" data-bed="bed">Кровать</button></div></div>
+ <button id="open">Мебель и цены</button>
+</div>
+<nav id="views" aria-label="Откуда смотреть"><button data-v="door">От двери</button><button data-v="sofa">С дивана</button><button data-v="window">От окна</button><button data-v="desk">К столу</button><button data-v="mirror">К шкафу</button></nav>
+<div id="hint" role="status">Ведите по экрану, чтобы осмотреться. Нажмите на пол, чтобы подойти</div><div id="busy" role="status">Загружаю…</div><div id="toast" role="alert"></div>
+<aside id="side" inert role="dialog" aria-labelledby="sideT"></aside>
+<script>{const d=document.getElementById('dock'),f=()=>document.documentElement.style.setProperty('--dk',d.offsetHeight+'px');new ResizeObserver(f).observe(d);f()}</script>
+<script type="module" src="app.js"></script>
+</body></html>
